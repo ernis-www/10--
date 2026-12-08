@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title data-i18n="seller.pageTitle">Кабинет продавца — Kerben Market</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="seller.css">
+  <script src="i18n.js" defer></script>
+  <script src="seller.js" defer></script>
+</head>
+<body class="seller-page">
+  <header class="seller-header">
+    <a class="brand" href="index.html">kerben<span>.</span></a>
+    <label class="language-control"><span class="sr-only" data-i18n="language.label">Язык</span><select class="language-select" data-language-select><option value="ru">RU</option><option value="ky">KG</option><option value="en">EN</option></select></label>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить на светлую тему" title="Переключить на светлую тему" aria-pressed="false">☼</button>
+    <a href="index.html" class="seller-back" data-i18n="common.backToShop">← В магазин</a>
+  </header>
+  <main class="seller-main">
+    <section class="seller-auth" id="auth-panel">
+      <p class="eyebrow" data-i18n="seller.authEyebrow">САТУУЧУНУН КАБИНЕТИ</p>
+      <h1 data-i18n="seller.authTitle">Кабинет продавца</h1>
+      <p class="seller-intro" data-i18n="seller.authIntro">Кириңиз же дүкөн ачыңыз.</p>
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" type="button" data-auth-tab="login" role="tab" aria-selected="true" data-i18n="seller.loginTab">Войти</button>
+        <button class="auth-tab" type="button" data-auth-tab="register" role="tab" aria-selected="false" data-i18n="seller.registerTab">Стать продавцом</button>
+      </div>
+      <form class="auth-form" id="login-form">
+        <label><span data-i18n="seller.email">Email</span><input name="email" type="email" autocomplete="email" required maxlength="190" placeholder="name@example.com"></label>
+        <label><span data-i18n="seller.password">Пароль</span><input name="password" type="password" autocomplete="current-password" required></label>
+        <p class="seller-error" id="login-error" role="alert" hidden></p>
+        <button class="button button-dark button-wide" type="submit"><span data-i18n="seller.login">Войти в кабинет</span><span aria-hidden="true">→</span></button>
+      </form>
+      <form class="auth-form" id="register-form" hidden>
+        <label><span data-i18n="seller.shopName">Название магазина</span><input name="shop_name" type="text" required minlength="2" maxlength="120" placeholder="Например, «Техно плюс»" data-i18n-placeholder="seller.shopPlaceholder"></label>
+        <label><span data-i18n="seller.emailLogin">Email для входа</span><input name="email" type="email" autocomplete="email" required maxlength="190" placeholder="name@example.com"></label>
+        <label><span data-i18n="seller.phone">Телефон Кыргызстана</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" pattern="\+996(?:\s?\d{3}){3}" title="Например, +996 700 123 456" data-i18n-title="seller.phoneTitle" placeholder="+996 700 123 456"></label>
+        <label><span data-i18n="seller.about">О магазине</span> <span class="seller-optional" data-i18n="seller.optional">(необязательно)</span><textarea name="description" rows="2" maxlength="500" placeholder="Что вы продаёте?" data-i18n-placeholder="seller.aboutPlaceholder"></textarea></label>
+        <label><span data-i18n="seller.password">Пароль</span><input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="72" placeholder="12–72 символа" data-i18n-placeholder="seller.passwordPlaceholder"></label>
+        <label><span data-i18n="seller.passwordConfirm">Повторите пароль</span><input name="password_confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="72"></label>
+        <p class="seller-hint" data-i18n="seller.approvalHint">После проверки аккаунта вы сможете публиковать товары.</p>
+        <label class="seller-consent"><input name="privacy_consent" type="checkbox" required><span><span data-i18n="seller.consent">Согласен на обработку данных продавца по</span> <a href="privacy.html" target="_blank" rel="noopener" data-i18n="checkout.privacy">политике конфиденциальности</a>.</span></label>
+        <p class="seller-error" id="register-error" role="alert" hidden></p>
+        <button class="button button-dark button-wide" type="submit"><span data-i18n="seller.apply">Отправить заявку</span><span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section class="seller-dashboard" id="dashboard" hidden>
+      <div class="seller-dashboard-head">
+        <div><p class="eyebrow" data-i18n="seller.authEyebrow">КАБИНЕТ ПРОДАВЦА</p><h1 id="seller-shop-name">Мой магазин</h1><p id="seller-email" class="seller-email"></p></div>
+        <div class="seller-head-actions"><a class="seller-back" href="index.html"><span data-i18n="common.openStore">Открыть витрину</span> ↗</a><button type="button" id="seller-logout" class="seller-logout" data-i18n="common.logout">Выйти</button></div>
+      </div>
+      <div class="seller-status" id="seller-status"></div>
+      <div class="seller-workspace" id="seller-workspace">
+        <section class="seller-section">
+          <div class="seller-section-title"><div><p class="eyebrow" data-i18n="seller.productsEyebrow">КАТАЛОГ</p><h2 data-i18n="seller.myProducts">Мои товары</h2></div><span id="seller-product-count">0 товаров</span></div>
+          <form id="product-form" class="product-form" enctype="multipart/form-data">
+            <h3 data-i18n="seller.addProduct">Добавить товар</h3>
+            <div class="product-form-grid">
+              <label><span data-i18n="seller.name">Название</span><input name="name" type="text" required minlength="2" maxlength="180" placeholder="Название товара" data-i18n-placeholder="seller.namePlaceholder"></label>
+              <label><span data-i18n="seller.category">Категория</span><input name="category" type="text" required minlength="2" maxlength="80" placeholder="Например, электроника" data-i18n-placeholder="seller.categoryPlaceholder"></label>
+              <label><span data-i18n="seller.price">Цена (сом)</span><input name="price" type="number" required min="1" max="99999999" step="0.01" placeholder="1500"></label>
+              <label><span data-i18n="seller.stock">Количество на складе</span><input name="stock" type="number" required min="0" max="99999" step="1" value="1"></label>
+              <label class="product-description"><span data-i18n="seller.description">Описание</span><textarea name="description" rows="3" maxlength="4000" placeholder="Расскажите о товаре" data-i18n-placeholder="seller.descriptionPlaceholder"></textarea></label>
+              <label class="product-image"><span data-i18n="seller.photo">Фотография товара</span><input name="image" type="file" required accept="image/jpeg,image/png,image/webp"><small data-i18n="seller.photoHint">JPG, PNG или WebP, до 5 МБ</small></label>
+            </div>
+            <p class="seller-error" id="product-error" role="alert" hidden></p>
+            <button type="submit" class="button button-dark" id="product-submit"><span data-i18n="seller.publish">Опубликовать товар</span><span aria-hidden="true">→</span></button>
+          </form>
+          <div class="seller-products" id="seller-products"></div>
+        </section>
+        <section class="seller-section seller-orders-section">
+          <div class="seller-section-title"><div><p class="eyebrow" data-i18n="seller.sales">ПРОДАЖИ</p><h2 data-i18n="seller.orders">Заказы</h2></div><button type="button" class="seller-refresh" id="refresh-seller" data-i18n="common.refresh">Обновить</button></div>
+          <p class="seller-error" id="orders-error" role="alert" hidden></p>
+          <div id="seller-orders" class="seller-orders"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="seller-footer" data-i18n="seller.footer">Kerben Market · Кыргызстан · Оплата согласуется с продавцом</footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="description" content="Kerben Market — товары от продавцов Кыргызстана." data-i18n-content="home.description">
+  <title data-i18n="home.title">Kerben Market — товары от продавцов Кыргызстана</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="i18n.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Kerben Market — на главную" data-i18n-aria-label="common.homeAria">kerben<span>.</span></a>
+    <nav class="main-nav" aria-label="Основная навигация" data-i18n-aria-label="nav.label">
+      <a href="#catalog" data-i18n="nav.catalog">Каталог</a>
+      <a href="#sellers" data-i18n="nav.sellers">Продавцам</a>
+      <a href="#delivery" data-i18n="nav.orders">Заказ и оплата</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search-box">
+        <span class="sr-only" data-i18n="search.label">Поиск товаров</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="search-input" type="search" placeholder="Поиск товара" data-i18n-placeholder="search.placeholder">
+      </label>
+      <label class="language-control">
+        <span class="sr-only" data-i18n="language.label">Язык</span>
+        <select class="language-select" data-language-select>
+          <option value="ru">RU</option><option value="ky">KG</option><option value="en">EN</option>
+        </select>
+      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить на светлую тему" title="Переключить на светлую тему" aria-pressed="false">☼</button>
+      <button class="cart-button" id="cart-open" type="button" aria-label="Открыть корзину" data-i18n-aria-label="cart.button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H7"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+        <span data-i18n="cart.button">Корзина</span><b id="cart-count">0</b>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero.eyebrow">KERBEN MARKET · КЫРГЫЗСТАН</p>
+        <h1 data-i18n="hero.title">Товары от местных продавцов.</h1>
+        <p class="hero-text" data-i18n="hero.text">Находите и заказывайте всё нужное в одном каталоге.</p>
+        <a class="button button-dark" href="#catalog"><span data-i18n="hero.cta">Перейти к товарам</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Витрина магазина с товарами" data-i18n-aria-label="hero.image">
+        <div class="hero-image"></div>
+        <div class="hero-tag"><b data-i18n="hero.location">Кыргызстан</b></div>
+      </div>
+    </section>
+
+    <section class="catalog section-wrap" id="catalog">
+      <div class="section-heading">
+        <h2 data-i18n="catalog.title">Каталог товаров</h2>
+      </div>
+      <div class="catalog-toolbar">
+        <div class="filters" id="category-filters" aria-label="Фильтр по категориям" data-i18n-aria-label="catalog.filters"></div>
+        <label class="sort-label"><span data-i18n="catalog.sort">Сортировка</span>
+          <select id="sort-select" aria-label="Сортировка" data-i18n-aria-label="catalog.sort">
+            <option value="popular" data-i18n="catalog.default">По умолчанию</option>
+            <option value="price-asc" data-i18n="catalog.cheap">Сначала дешевле</option>
+            <option value="price-desc" data-i18n="catalog.expensive">Сначала дороже</option>
+          </select>
+        </label>
+      </div>
+      <p class="demo-notice" id="catalog-notice" hidden></p>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <p class="empty-state" id="empty-state" data-i18n="catalog.empty" hidden>Ничего не найдено. Попробуйте изменить запрос или категорию.</p>
+    </section>
+
+    <section class="seller-cta section-wrap" id="sellers">
+      <div>
+        <p class="eyebrow" data-i18n="seller.eyebrow">ПРОДАВЦАМ</p>
+        <h2 data-i18n="seller.title">Откройте свой магазин</h2>
+        <p data-i18n="seller.text">Добавляйте товары и получайте заказы от покупателей по всему Кыргызстану.</p>
+      </div>
+      <a class="button button-dark" href="seller.html"><span data-i18n="seller.button">Кабинет продавца</span><span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="delivery-strip" id="delivery">
+      <div><p class="eyebrow" data-i18n="buyer.eyebrow">ПОКУПАТЕЛЯМ</p><h2 data-i18n="buyer.title">Заказ и оплата</h2></div>
+      <div class="delivery-detail"><span>01</span><p><b data-i18n="buyer.step1.title">Оформите заказ</b><small data-i18n="buyer.step1.text">Добавьте товар в корзину и укажите контакты.</small></p></div>
+      <div class="delivery-detail"><span>02</span><p><b data-i18n="buyer.step2.title">Дождитесь звонка</b><small data-i18n="buyer.step2.text">Продавец подтвердит заказ и согласует доставку.</small></p></div>
+      <div class="delivery-detail"><span>03</span><p><b data-i18n="buyer.step3.title">Оплатите продавцу</b><small data-i18n="buyer.step3.text">Онлайн-оплата на сайте пока недоступна.</small></p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="#">kerben<span>.</span></a>
+    <p data-i18n="footer.marketplace">Маркетплейс Кыргызстана</p>
+    <div><a href="#delivery" data-i18n="footer.orders">Заказ и оплата</a><a href="privacy.html" data-i18n="footer.privacy">Политика данных</a><a href="mailto:hello@kerben.kg" data-i18n="footer.contact">Связаться с нами</a><a href="seller.html" data-i18n="footer.sellers">Продавцам</a></div>
+    <small>© 2026 Kerben Market. <a class="admin-entry" href="admin.html" rel="nofollow" data-i18n="footer.admin">Вход для сотрудников</a></small>
+  </footer>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Корзина" aria-hidden="true" data-i18n-aria-label="cart.label">
+    <div class="drawer-header"><div><h2><span data-i18n="cart.label">Корзина</span> <span id="drawer-count">(0)</span></h2></div><button class="icon-button" id="cart-close" type="button" aria-label="Закрыть корзину" data-i18n-aria-label="cart.close">×</button></div>
+    <p class="cart-seller" id="cart-seller"></p>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span data-i18n="cart.total">Итого</span><b id="cart-total">0 сом</b></div>
+      <button class="button button-dark button-wide" id="checkout-open" type="button"><span data-i18n="cart.checkout">Оформить заказ</span><span aria-hidden="true">→</span></button>
+      <p data-i18n="cart.note">В одной корзине — товары одного продавца. Оплата и доставка согласуются после заказа.</p>
+    </div>
+  </aside>
+
+  <div class="modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-hidden="true">
+    <div class="modal-card">
+      <button class="icon-button modal-close" id="checkout-close" type="button" aria-label="Закрыть" data-i18n-aria-label="common.close">×</button>
+      <h2 id="checkout-title" data-i18n="checkout.title">Оформление заказа</h2>
+      <p class="modal-intro" data-i18n="checkout.intro">Продавец свяжется с вами для подтверждения заказа и доставки. Онлайн-оплата пока недоступна.</p>
+      <form id="checkout-form">
+        <label><span data-i18n="checkout.name">Имя</span><input name="customer_name" type="text" autocomplete="name" minlength="2" maxlength="100" required placeholder="Ваше имя" data-i18n-placeholder="checkout.namePlaceholder"></label>
+        <label><span data-i18n="checkout.phone">Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" pattern="\+996(?:\s?\d{3}){3}" title="Введите номер Кыргызстана, например +996 700 123 456" data-i18n-title="checkout.phoneTitle" placeholder="+996 700 123 456"></label>
+        <label><span data-i18n="checkout.address">Адрес доставки</span><textarea name="address" autocomplete="street-address" rows="2" maxlength="500" required placeholder="Город, улица, дом" data-i18n-placeholder="checkout.addressPlaceholder"></textarea></label>
+        <label><span data-i18n="checkout.comment">Комментарий</span> <span class="optional" data-i18n="checkout.optional">(необязательно)</span><textarea name="comment" rows="2" maxlength="1000" placeholder="Пожелания к заказу" data-i18n-placeholder="checkout.commentPlaceholder"></textarea></label>
+        <label class="consent-label"><input name="privacy_consent" type="checkbox" required><span><span data-i18n="checkout.consent">Согласен на обработку данных для заказа по</span> <a href="privacy.html" target="_blank" rel="noopener" data-i18n="checkout.privacy">политике конфиденциальности</a>.</span></label>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button class="button button-dark button-wide" type="submit" id="submit-order"><span data-i18n="checkout.submit">Подтвердить заказ</span><span aria-hidden="true">→</span></button>
+        <small class="privacy-note" data-i18n="checkout.noAccount">Регистрация не нужна.</small>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
